@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday JR!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            overflow-x: hidden;
+        }
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background: #f4d03f;
+            border-radius: 10px 10px 0 0;
+            margin: 60px auto 0;
+            box-shadow: 0 10px 0 #d4ac0d;
+        }
+        .cake::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 200px;
+            height: 20px;
+            background: #e74c3c;
+        }
+        .candle {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #e74c3c 5px, #e74c3c 10px);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: #f39c12;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.6s infinite alternate;
+            box-shadow: 0 0 10px #f39c12;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+        }
+        .hidden-flame {
+            display: none;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .card-reveal {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .photo-frame {
+            transition: transform 0.3s ease;
+        }
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-12 px-4">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-12 animate-fade-in">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-gray-800 mb-4 tracking-tight">
+            Happy Birthday, <span class="text-rose-500">JR</span>!
+        </h1>
+        <p class="text-xl text-gray-600 italic handwritten">Wishing you a day as wonderful as you are.</p>
+    </div>
+
+    <!-- Interactive Cake Section -->
+    <div class="relative mb-20 group">
+        <div id="candle" class="candle" onclick="extinguish()">
+            <div id="flame" class="flame"></div>
+        </div>
+        <div class="cake"></div>
+        <p id="cake-instruction" class="text-center mt-4 text-sm font-semibold text-rose-400 animate-pulse">
+            Click the flame to blow it out!
+        </p>
+    </div>
+
+    <!-- Photo Gallery (Initially Hidden) -->
+    <div id="photo-gallery" class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 opacity-0 transform translate-y-10 transition-all duration-1000 hidden">
+        <div class="photo-frame bg-white p-3 shadow-xl rounded-sm transform -rotate-2">
+            <img src="best.png">
+            <p class="handwritten text-center text-gray-700 text-xl">The Best Times</p>
+        </div>
+        <div class="photo-frame bg-white p-3 shadow-xl rounded-sm transform rotate-3">
+            <img src="special.png">
+            <p class="handwritten text-center text-gray-700 text-xl">Special Moments</p>
+        </div>
+        <div class="photo-frame bg-white p-3 shadow-xl rounded-sm transform -rotate-1">
+            <img src="smile.png">
+            <p class="handwritten text-center text-gray-700 text-xl">Always Smiling</p>
+        </div>
+    </div>
+
+    <!-- Message Card -->
+    <div id="message-card" class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8 transform scale-95 opacity-0 card-reveal mb-12">
+        <div class="text-center">
+            <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">A Special Note</h2>
+            <p class="text-gray-600 leading-relaxed mb-6">
+                To the most amazing person, <strong>JR</strong>. May this year bring you endless joy, success, and all the happiness you deserve. You make every day brighter!
+            </p>
+            <div class="border-t pt-6">
+                <p class="text-gray-400 text-sm uppercase tracking-widest mb-1">With Best Wishes,</p>
+                <p class="handwritten text-3xl text-rose-600">Your Jr Sir</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Decoration -->
+    <div class="fixed bottom-0 left-0 p-8 hidden md:block floating" style="animation-delay: 0s;">
+        <span class="text-6xl">🎈</span>
+    </div>
+    <div class="fixed top-20 right-10 p-8 hidden md:block floating" style="animation-delay: 1s;">
+        <span class="text-6xl">✨</span>
+    </div>
+
+    <script>
+        window.onload = () => {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f43f5e', '#fbbf24']
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#f43f5e', '#fbbf24']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        };
+
+        function extinguish() {
+            const flame = document.getElementById('flame');
+            const card = document.getElementById('message-card');
+            const gallery = document.getElementById('photo-gallery');
+            const instruction = document.getElementById('cake-instruction');
+            
+            if (!flame.classList.contains('hidden-flame')) {
+                flame.classList.add('hidden-flame');
+                instruction.innerText = "Make a wish! ✨";
+                
+                // Show Gallery and Message Card
+                gallery.classList.remove('hidden');
+                setTimeout(() => {
+                    gallery.classList.remove('opacity-0', 'translate-y-10');
+                    card.classList.remove('scale-95', 'opacity-0');
+                    card.classList.add('scale-100', 'opacity-100');
+                }, 100);
+
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
